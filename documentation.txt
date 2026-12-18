@@ -1,0 +1,107 @@
+# React Debugging Assignment
+
+## 1. Introduction
+
+The objective of this assignment was to practice debugging a React application using React Developer Tools. The application contains multiple components, state management, props, and useEffect hooks.
+
+Three intentional bugs were introduced to understand common React mistakes and how to identify and fix them.
+
+## 2. Application Setup
+
+- Created a React application using Vite.
+- Installed the React Developer Tools browser extension.
+- Used the Components tab to inspect the component tree, props, and state.
+- Created the following components:
+  - `Counter`
+  - `CounterDisplay`
+  - `UserProfile`
+  - `UserGreeting`
+
+## 3. Bugs Identification and Resolution
+
+### Bug 1: Incorrect Prop Name
+
+Component: `CounterDisplay`
+
+Observation:
+
+Using React Developer Tools, I noticed that the child component received a prop named `value`, while the component expected a prop named `count`. The displayed counter value was therefore `undefined`.
+
+Problem:
+
+The prop name passed by the parent component did not match the prop name expected by the child component.
+
+Solution:
+
+Changed the prop passed by the parent from `value` to `count`, making both components use the same prop name.
+
+### Bug 2: Direct State Mutation
+
+Component: `UserProfile`
+
+Observation:
+
+When clicking the "Increase Age" button, the displayed age remained unchanged. However, React Developer Tools showed that the age value in the state object was increasing.
+
+Problem:
+
+The state object was being modified directly instead of using the `setUser` function. React was therefore not notified of the state update and did not trigger a re-render.
+
+Solution:
+
+Used the state setter with the spread operator to create a new object:
+
+```jsx
+setUser({ ...user, age: user.age + 1 });
+```
+
+This allowed React to detect the state change and update the interface.
+
+### Bug 3: Missing useEffect Dependency
+
+Component: `UserGreeting`
+
+Observation:
+
+React Developer Tools showed that the `name` state was updating correctly when typing in the input field. However, the useEffect hook only logged the initial name and did not run again when the name changed.
+
+Problem:
+
+The dependency array was empty (`[]`), meaning the effect only ran when the component mounted.
+
+Solution:
+
+Added `name` to the dependency array:
+
+```jsx
+useEffect(() => {
+  console.log(name);
+}, [name]);
+```
+
+The effect now runs whenever the name changes.
+
+## 4. AI-Assisted Debugging
+
+I used an AI assistant to investigate the direct state mutation bug.
+
+I provided the component code and described the unexpected behavior: the age remained unchanged in the interface while React Developer Tools showed an increasing age value.
+
+The AI explained that directly modifying state does not notify React to re-render the component. Its explanation matched my observations in React Developer Tools.
+
+Screenshot: Insert the screenshot showing the debugging prompt and AI response here.
+
+## 5. Final Testing and Verification
+
+After correcting all three bugs, I tested the application again.
+
+- The counter displayed the correct value.
+- The user age increased correctly after each button click.
+- The greeting effect logged every updated name.
+- React Developer Tools confirmed that the props and state behaved as expected.
+
+## 6. Conclusion
+
+This assignment helped me understand how React Developer Tools can be used to inspect components, props, and state when debugging an application.
+
+I also learned the importance of passing consistent prop names, avoiding direct state mutations, and providing the correct dependencies to useEffect.
